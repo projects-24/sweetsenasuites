@@ -7,7 +7,7 @@ export default function NotFound() {
         <p className="text-[#8B6914] text-xs font-body uppercase tracking-[0.3em] mb-4">404</p>
         <h1 className="font-display text-5xl md:text-7xl font-light text-white mb-6">Page Not Found</h1>
         <p className="text-white/40 font-body mb-10 max-w-md mx-auto">
-          The page you're looking for doesn't exist. Let's get you back home.
+          The page you&apos;re looking for doesn&apos;t exist. Let&apos;s get you back home.
         </p>
         <Link
           href="/"
