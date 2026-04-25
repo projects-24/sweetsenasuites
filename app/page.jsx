@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { siteConfig } from "@/config/site.config";
 import Hero from "@/components/sections/Hero";
 import YoutubeSection from "@/components/sections/YoutubeSection";
@@ -8,7 +7,7 @@ import Testimonials from "@/components/sections/Testimonials";
 import Location from "@/components/sections/Location";
 import CTABanner from "@/components/sections/CTABanner";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: `${siteConfig.brand.name} — ${siteConfig.brand.tagline}`,
 };
 

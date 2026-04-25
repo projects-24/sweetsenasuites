@@ -1,20 +1,15 @@
-import { siteConfig } from "@/config/site.config";
+import { gallery, images } from "@/content";
 import PageHero from "@/components/ui/PageHero";
 
-export default function GalleryPage() {
-  const { gallery, images } = siteConfig;
+export const metadata = { title: "Gallery" };
 
+export default function GalleryPage() {
   return (
     <>
-      <PageHero
-        badge="Gallery"
-        headline={gallery.headline}
-        subheadline={gallery.subheadline}
-      />
+      <PageHero badge="Gallery" headline={gallery.headline} subheadline={gallery.subheadline} />
 
       <section className="py-16 md:py-24 bg-[#FDFAF5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Masonry grid */}
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
             {images.gallery.map((img, i) => (
               <div

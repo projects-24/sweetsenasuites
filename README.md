@@ -1,149 +1,140 @@
-# SweetSena Suites — Website
+# SweetSena Suites — Web (JSX)
 
-A modern, full-featured Next.js 14 website for SweetSena Suites, Accra, Ghana.
-
----
-
-## 🚀 Quick Start
-
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Run the development server
-npm run dev
-
-# 3. Open in browser
-# http://localhost:3000
-```
+A modular Next.js 14 (App Router) project for SweetSena Suites, refactored from TypeScript to JSX with a clean, maintainable structure.
 
 ---
 
 ## 📁 Project Structure
 
 ```
-senasuites/
-├── app/                    # Next.js App Router pages
-│   ├── page.tsx            # Homepage
-│   ├── suites/page.tsx     # Our Suites
-│   ├── gallery/page.tsx    # Gallery
-│   ├── about/page.tsx      # About Us
-│   ├── events/page.tsx     # Events
-│   ├── booking/page.tsx    # Booking Form
-│   ├── contact/page.tsx    # Contact
-│   ├── faqs/page.tsx       # FAQs
-│   ├── policy/page.tsx     # Our Policy
-│   ├── globals.css         # Design system & global styles
-│   └── layout.tsx          # Root layout
+senasuites-web/
+├── app/                        # Next.js App Router pages
+│   ├── layout.jsx              # Root layout (Navbar + Footer)
+│   ├── page.jsx                # Home page
+│   ├── not-found.jsx           # 404 page
+│   ├── about/page.jsx
+│   ├── booking/page.jsx
+│   ├── contact/page.jsx
+│   ├── events/page.jsx
+│   ├── faqs/page.jsx
+│   ├── gallery/page.jsx
+│   ├── policy/page.jsx
+│   └── suites/page.jsx
 │
 ├── components/
 │   ├── layout/
-│   │   ├── Navbar.tsx      # Sticky navigation bar
-│   │   └── Footer.tsx      # Site footer
-│   ├── sections/
-│   │   ├── Hero.tsx        # Homepage hero
-│   │   ├── SuitesPreview.tsx
-│   │   ├── Amenities.tsx
-│   │   ├── Testimonials.tsx
-│   │   ├── Location.tsx
-│   │   └── CTABanner.tsx
-│   └── ui/
-│       ├── SectionHeader.tsx
-│       └── PageHero.tsx
+│   │   ├── Navbar.jsx          # Sticky responsive navbar
+│   │   └── Footer.jsx          # Full footer with links + socials
+│   ├── sections/               # Full-width page sections
+│   │   ├── Hero.jsx            # Slideshow hero
+│   │   ├── SuitesPreview.jsx   # Suite cards
+│   │   ├── Amenities.jsx       # Amenities grid
+│   │   ├── Testimonials.jsx    # Guest reviews
+│   │   ├── Location.jsx        # Map + contact info
+│   │   ├── CTABanner.jsx       # Call-to-action strip
+│   │   └── YoutubeSection.jsx  # YouTube embed
+│   └── ui/                     # Reusable UI primitives
+│       ├── Button.jsx          # Branded button (href or onClick)
+│       ├── Inputs.jsx          # Input, Select, Textarea
+│       ├── SectionHeader.jsx   # Badge + headline + divider
+│       ├── PageHero.jsx        # Inner page hero header
+│       ├── SuiteImage.jsx      # Image with fallback
+│       └── Logo.jsx            # Logo with text fallback
 │
 ├── config/
-│   └── site.config.ts      ⭐ MAIN CONFIG — edit all text & colors here
+│   └── site.config.js          # ⚙️  Nav, brand, EmailJS, SEO config
 │
-└── public/
-    └── images/             # Add your actual photos here
+├── content/
+│   └── index.js                # 📝 ALL text, images & data (edit here!)
+│
+├── assets/
+│   └── styles/
+│       └── globals.css         # Tailwind + CSS variables + fonts
+│
+├── public/                     # Static assets (add your images here)
+│   ├── logo.png
+│   ├── images/1.webp … 15.webp
+│   └── suite/
+│       ├── standard.webp
+│       └── executive.webp
+│
+├── package.json
+├── tailwind.config.js
+├── postcss.config.js
+├── next.config.js
+└── jsconfig.json               # Path alias: @/ → root
 ```
 
 ---
 
-## ⚙️ Customisation Guide
+## 🚀 Getting Started
 
-### Change ANY text, price, or content
-Edit **`config/site.config.ts`** — this is the single source of truth. No other files need touching.
-
-```ts
-// Example: change suite price
-suites: [
-  {
-    price: 50,  // ← change this
-    ...
-  }
-]
-```
-
-### Change colours
-In `config/site.config.ts`, update the `colors` section, then apply the same values in `app/globals.css` under `:root {}`.
-
-```css
-:root {
-  --color-brand: #8B6914;      /* ← main gold colour */
-  --color-brand-light: #C9A84C;
-  ...
-}
-```
-
----
-
-## 🖼️ Adding Real Photos
-
-Replace placeholder images in `public/images/` with your actual photos:
-
-| File | Used For |
-|------|----------|
-| `hero-bg.jpg` | Homepage hero background |
-| `standard-suite.jpg` | Standard Suite card |
-| `executive-suite.jpg` | Executive Suite card |
-
-Recommended sizes:
-- `hero-bg.jpg` → 1920×1080px minimum
-- Suite images → 1200×800px
-
-For the gallery, update the `galleryImages` array at the top of `app/gallery/page.tsx`.
-
----
-
-## 📧 Booking Form / Contact Form
-
-The forms currently simulate submission. To connect to a real backend:
-
-1. **Email via Resend / Nodemailer**: Create `app/api/contact/route.ts` and `app/api/booking/route.ts`
-2. **WhatsApp**: Forms can be redirected to `https://wa.me/233536959113?text=...`
-3. **Formspree**: Replace the `handleSubmit` with a fetch to your Formspree endpoint
-
----
-
-## 🌐 Deployment
-
-### Deploy to Vercel (recommended — free)
 ```bash
-npm install -g vercel
-vercel
+npm install
+npm run dev
 ```
 
-### Build for production
+Open [http://localhost:3000](http://localhost:3000)
+
+---
+
+## ✏️ Editing Content
+
+**All text, images, data and copy** lives in one place:
+
+```
+content/index.js
+```
+
+Edit that file to update anything — hero text, suite prices, amenities, FAQs, testimonials, contact info, social links, gallery images, etc. No JSX changes needed.
+
+**Site-level config** (nav links, EmailJS keys, brand name, SEO) lives in:
+
+```
+config/site.config.js
+```
+
+---
+
+## 📧 Setting Up EmailJS (Booking & Contact Forms)
+
+1. Create a free account at [emailjs.com](https://www.emailjs.com)
+2. Set up an Email Service and two templates: one for bookings, one for contact
+3. In `config/site.config.js`, fill in:
+
+```js
+emailjs: {
+  serviceId: "YOUR_EMAILJS_SERVICE_ID",
+  bookingTemplateId: "YOUR_BOOKING_TEMPLATE_ID",
+  contactTemplateId: "YOUR_CONTACT_TEMPLATE_ID",
+  publicKey: "YOUR_EMAILJS_PUBLIC_KEY",
+},
+```
+
+---
+
+## 🖼️ Adding Images
+
+Place your images in the `public/` folder:
+
+- `/public/logo.png` — site logo
+- `/public/images/1.webp` … `15.webp` — hero slides + gallery
+- `/public/suite/standard.webp` — Standard Suite photo
+- `/public/suite/executive.webp` — Executive Suite photo
+
+Image paths are configured in `content/index.js` under the `images` export.
+
+---
+
+## 🎨 Colours & Fonts
+
+CSS variables are defined in `assets/styles/globals.css`. The Tailwind theme extends them in `tailwind.config.js`. To change the brand colour, update both files and `config/site.config.js`.
+
+---
+
+## 📦 Build for Production
+
 ```bash
 npm run build
-npm start
+npm run start
 ```
-
----
-
-## 🎨 Design System
-
-- **Display Font**: Cormorant Garamond (elegant serif)
-- **Body Font**: DM Sans (clean, modern)
-- **Primary Colour**: Deep Gold `#8B6914`
-- **Background**: Warm off-white `#FDFAF5`
-- **Dark**: Rich espresso `#1C160E`
-
----
-
-## 📞 Support
-
-For any customisation needs, reach out to your developer.
-
-Built with ❤️ for SweetSena Suites, Accra, Ghana.

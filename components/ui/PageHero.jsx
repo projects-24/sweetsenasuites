@@ -1,14 +1,16 @@
-interface PageHeroProps {
-  badge?: string;
-  headline: string;
-  subheadline?: string;
-}
-
-export default function PageHero({ badge, headline, subheadline }: PageHeroProps) {
+/**
+ * PageHero — dark header used at the top of inner pages
+ */
+export default function PageHero({ badge, headline, subheadline }) {
   return (
     <section className="pt-36 pb-16 bg-[#1C160E] relative overflow-hidden">
-      <div className="absolute inset-0 opacity-10"
-        style={{backgroundImage:"url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")"}}
+      {/* Grain texture */}
+      <div
+        className="absolute inset-0 opacity-10"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+        }}
       />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#8B6914]/40 to-transparent" />
       <div className="absolute -right-20 top-10 w-64 h-64 rounded-full bg-[#8B6914]/5 blur-3xl" />

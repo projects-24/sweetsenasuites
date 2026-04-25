@@ -1,13 +1,13 @@
 "use client";
 import { useState } from "react";
-import { siteConfig } from "@/config/site.config";
+import Link from "next/link";
+import { ChevronDown } from "lucide-react";
+import { faqs } from "@/content";
 import PageHero from "@/components/ui/PageHero";
 import CTABanner from "@/components/sections/CTABanner";
-import { ChevronDown } from "lucide-react";
-import Link from "next/link";
 
 export default function FAQsPage() {
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState(0);
 
   return (
     <>
@@ -20,11 +20,8 @@ export default function FAQsPage() {
       <section className="py-16 md:py-24 bg-[#FDFAF5]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <div className="space-y-3">
-            {siteConfig.faqs.map((faq, i) => (
-              <div
-                key={i}
-                className="bg-white rounded-2xl border border-[#E8D9BB] overflow-hidden transition-all duration-200"
-              >
+            {faqs.map((faq, i) => (
+              <div key={i} className="bg-white rounded-2xl border border-[#E8D9BB] overflow-hidden transition-all duration-200">
                 <button
                   onClick={() => setOpen(open === i ? null : i)}
                   className="w-full flex items-center justify-between px-7 py-5 text-left group"

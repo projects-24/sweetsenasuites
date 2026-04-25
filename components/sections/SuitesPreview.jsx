@@ -1,12 +1,10 @@
-'use client'
+'use client';
 import Link from "next/link";
-import { siteConfig } from "@/config/site.config";
-import SectionHeader from "@/components/ui/SectionHeader";
 import { Check, BedDouble, Users, ArrowRight } from "lucide-react";
+import { suites } from "@/content";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function SuitesPreview() {
-  const { suites } = siteConfig;
-
   return (
     <section className="py-24 md:py-32 bg-[#FDFAF5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,9 +19,7 @@ export default function SuitesPreview() {
           {suites.map((suite, idx) => (
             <div
               key={suite.id}
-              className={`group relative rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 ${
-                idx === 1 ? "lg:mt-8" : ""
-              }`}
+              className={`group relative rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 ${idx === 1 ? "lg:mt-8" : ""}`}
             >
               {/* Image */}
               <div className="relative h-72 overflow-hidden bg-[#E8D9BB]">
@@ -31,36 +27,26 @@ export default function SuitesPreview() {
                   src={suite.image}
                   alt={suite.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = `https://images.unsplash.com/photo-${idx === 0 ? '1631049307264-da0ec9d70304' : '1582719478250-c89cae4dc85b'}?w=800&auto=format&fit=crop&q=60`;
-                  }}
+                  onError={(e) => { e.target.src = suite.fallbackImage; }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1C160E]/70 via-transparent to-transparent" />
-
-                {/* Tag badge */}
                 <div className="absolute top-4 right-4 px-3 py-1 bg-[#8B6914] text-white text-xs font-body font-medium rounded-full tracking-wide">
                   {suite.tag}
                 </div>
-
-                {/* Price overlay */}
-                <div className="absolute bottom-4 left-4">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-[#C9A84C] font-display text-4xl font-light">${suite.price}</span>
-                    <span className="text-white/60 text-sm font-body">/ {suite.priceUnit}</span>
-                  </div>
+                <div className="absolute bottom-4 left-4 flex items-baseline gap-1">
+                  <span className="text-[#C9A84C] font-display text-4xl font-light">${suite.price}</span>
+                  <span className="text-white/60 text-sm font-body">/ {suite.priceUnit}</span>
                 </div>
               </div>
 
               {/* Content */}
               <div className="p-8 bg-white">
-                <div className="flex items-start justify-between mb-4">
-                  <div>
-                    <h3 className="font-display text-2xl font-light text-[#1C160E]">{suite.name}</h3>
-                    <p className="text-[#8B6914] text-sm font-body mt-0.5">{suite.shortDesc}</p>
-                  </div>
+                <div className="mb-4">
+                  <h3 className="font-display text-2xl font-light text-[#1C160E]">{suite.name}</h3>
+                  <p className="text-[#8B6914] text-sm font-body mt-0.5">{suite.shortDesc}</p>
                 </div>
 
-                {/* Quick specs */}
+                {/* Specs */}
                 <div className="flex items-center gap-5 mb-5 py-4 border-y border-[#E8D9BB]">
                   <div className="flex items-center gap-2 text-sm text-[#3A3026]/60 font-body">
                     <BedDouble size={15} className="text-[#8B6914]" />
@@ -70,9 +56,7 @@ export default function SuitesPreview() {
                     <Users size={15} className="text-[#8B6914]" />
                     Up to {suite.guests} guests
                   </div>
-                  <div className="text-sm text-[#3A3026]/60 font-body">
-                    {suite.kitchenType}
-                  </div>
+                  <div className="text-sm text-[#3A3026]/60 font-body">{suite.kitchenType}</div>
                 </div>
 
                 {/* Features */}

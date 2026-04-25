@@ -1,23 +1,28 @@
-'use client'
+'use client';
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { siteConfig } from "@/config/site.config";
 import { ArrowRight, MapPin, ChevronLeft, ChevronRight } from "lucide-react";
+import { hero, images } from "@/content";
+
+const GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
 export default function Hero() {
-  const { hero, images } = siteConfig;
   const slides = images.heroSlides;
   const [current, setCurrent] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  const goTo = useCallback((index: number) => {
-    if (isTransitioning) return;
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setCurrent(index);
-      setIsTransitioning(false);
-    }, 400);
-  }, [isTransitioning]);
+  const goTo = useCallback(
+    (index) => {
+      if (isTransitioning) return;
+      setIsTransitioning(true);
+      setTimeout(() => {
+        setCurrent(index);
+        setIsTransitioning(false);
+      }, 400);
+    },
+    [isTransitioning]
+  );
 
   const next = useCallback(() => goTo((current + 1) % slides.length), [current, slides.length, goTo]);
   const prev = useCallback(() => goTo((current - 1 + slides.length) % slides.length), [current, slides.length, goTo]);
@@ -25,7 +30,7 @@ export default function Hero() {
   useEffect(() => {
     const interval = setInterval(next, hero.slideInterval);
     return () => clearInterval(interval);
-  }, [next, hero.slideInterval]);
+  }, [next]);
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-[#1C160E]">
@@ -40,7 +45,7 @@ export default function Hero() {
             src={slide.src}
             alt={slide.alt}
             className="w-full h-full object-cover opacity-45"
-            onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+            onError={(e) => { e.target.style.display = "none"; }}
           />
         </div>
       ))}
@@ -49,15 +54,13 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-br from-[#1C160E] via-[#2D1F0A]/80 to-[#1C160E]" style={{ opacity: 0.82 }} />
       <div className="absolute inset-0 bg-gradient-to-r from-[#1C160E] via-[#1C160E]/60 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#1C160E] via-transparent to-transparent" />
-
-      {/* Grain texture */}
-      <div
-        className="absolute inset-0 opacity-20 pointer-events-none"
-        style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
-      />
+      <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ backgroundImage: GRAIN }} />
 
       {/* Decorative glow */}
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(139,105,20,0.08) 0%, transparent 70%)" }} />
+      <div
+        className="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(139,105,20,0.08) 0%, transparent 70%)" }}
+      />
       <div className="absolute right-24 top-1/4 w-px h-64 bg-gradient-to-b from-transparent via-[#8B6914]/30 to-transparent" />
       <div className="absolute right-48 bottom-1/4 w-px h-40 bg-gradient-to-b from-transparent via-[#8B6914]/20 to-transparent" />
 
@@ -67,21 +70,24 @@ export default function Hero() {
           {/* Location badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#8B6914]/40 bg-[#8B6914]/10 backdrop-blur-sm mb-8">
             <MapPin size={11} className="text-[#C9A84C]" />
-            <span className="text-[#C9A84C] text-[11px] font-body tracking-[0.22em] uppercase font-medium">{hero.badge}</span>
+            <span className="text-[#C9A84C] text-[11px] font-body tracking-[0.22em] uppercase font-medium">
+              {hero.badge}
+            </span>
           </div>
 
           {/* Headline */}
           <h1 className="font-display text-5xl sm:text-6xl md:text-7xl font-light text-white leading-[1.05] mb-6">
             {hero.headline.split("\n").map((line, i) => (
               <span key={i} className="block">
-                {i === 1
-                  ? <em className="font-light italic" style={{ color: "#C9A84C" }}>{line}</em>
-                  : line}
+                {i === 1 ? (
+                  <em className="font-light italic" style={{ color: "#C9A84C" }}>{line}</em>
+                ) : (
+                  line
+                )}
               </span>
             ))}
           </h1>
 
-          {/* Sub */}
           <p className="font-body text-base md:text-lg text-white/55 max-w-xl leading-relaxed mb-10">
             {hero.subheadline}
           </p>
@@ -103,7 +109,7 @@ export default function Hero() {
             </Link>
           </div>
 
-          {/* Stats row */}
+          {/* Stats */}
           <div className="flex flex-wrap gap-x-10 gap-y-5">
             {hero.stats.map((stat, i) => (
               <div key={i} className="flex flex-col">
@@ -124,14 +130,15 @@ export default function Hero() {
         >
           <ChevronLeft size={18} />
         </button>
-        {/* Dots */}
         <div className="flex gap-1.5">
           {slides.map((_, i) => (
             <button
               key={i}
               onClick={() => goTo(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className={`rounded-full transition-all duration-300 ${i === current ? "w-6 h-1.5 bg-[#C9A84C]" : "w-1.5 h-1.5 bg-white/30 hover:bg-white/60"}`}
+              className={`rounded-full transition-all duration-300 ${
+                i === current ? "w-6 h-1.5 bg-[#C9A84C]" : "w-1.5 h-1.5 bg-white/30 hover:bg-white/60"
+              }`}
             />
           ))}
         </div>

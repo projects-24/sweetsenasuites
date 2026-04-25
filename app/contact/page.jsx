@@ -1,20 +1,14 @@
 "use client";
 import { useState, useEffect } from "react";
-import { siteConfig } from "@/config/site.config";
-import PageHero from "@/components/ui/PageHero";
 import { Phone, Mail, MapPin, Instagram, Facebook, Twitter, MessageCircle, CheckCircle } from "lucide-react";
-
-declare global {
-  interface Window {
-    emailjs: {
-      init: (key: string) => void;
-      send: (serviceId: string, templateId: string, params: Record<string, string>) => Promise<{ status: number; text: string }>;
-    };
-  }
-}
+import { siteConfig } from "@/config/site.config";
+import { contact, social } from "@/content";
+import PageHero from "@/components/ui/PageHero";
+import { Input, Textarea } from "@/components/ui/Inputs";
+import Button from "@/components/ui/Button";
 
 export default function ContactPage() {
-  const { contact, social, emailjs: ejsConfig } = siteConfig;
+  const ejsConfig = siteConfig.emailjs;
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -23,18 +17,14 @@ export default function ContactPage() {
   useEffect(() => {
     const script = document.createElement("script");
     script.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
-    script.onload = () => {
-      window.emailjs.init(ejsConfig.publicKey);
-    };
+    script.onload = () => window.emailjs.init(ejsConfig.publicKey);
     document.head.appendChild(script);
     return () => { document.head.removeChild(script); };
   }, [ejsConfig.publicKey]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
-  };
+  const handleChange = (e) => setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError("");
@@ -56,8 +46,11 @@ export default function ContactPage() {
     }
   };
 
-  const inputClass = "w-full px-4 py-3 rounded-xl border border-[#E8D9BB] bg-white text-[#1C160E] font-body text-sm placeholder:text-[#3A3026]/30 focus:outline-none focus:border-[#8B6914] focus:ring-2 focus:ring-[#8B6914]/10 transition-all";
-  const labelClass = "block text-[#3A3026]/60 text-xs uppercase tracking-widest font-body mb-2";
+  const socialLinks = [
+    { href: social.instagram, icon: Instagram, label: "Instagram" },
+    { href: social.facebook,  icon: Facebook,  label: "Facebook" },
+    { href: social.twitter,   icon: Twitter,   label: "Twitter" },
+  ];
 
   return (
     <>
@@ -97,7 +90,6 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* WhatsApp CTA */}
               <a
                 href={social.whatsapp}
                 target="_blank"
@@ -108,15 +100,10 @@ export default function ContactPage() {
                 Chat on WhatsApp
               </a>
 
-              {/* Social */}
               <div className="bg-[#F5EFE0] rounded-3xl p-7">
                 <h4 className="font-body text-xs uppercase tracking-[0.2em] text-[#8B6914] mb-4">Follow Us</h4>
                 <div className="flex gap-3">
-                  {[
-                    { href: social.instagram, icon: Instagram, label: "Instagram" },
-                    { href: social.facebook, icon: Facebook, label: "Facebook" },
-                    { href: social.twitter, icon: Twitter, label: "Twitter" },
-                  ].map(({ href, icon: Icon, label }) => (
+                  {socialLinks.map(({ href, icon: Icon, label }) => (
                     <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
                       className="w-10 h-10 rounded-full bg-white border border-[#E8D9BB] flex items-center justify-center text-[#3A3026]/50 hover:text-[#8B6914] hover:border-[#8B6914] transition-all">
                       <Icon size={16} />
@@ -141,40 +128,23 @@ export default function ContactPage() {
                   <h2 className="font-display text-3xl font-light text-[#1C160E] mb-8">Send a Message</h2>
 
                   {error && (
-                    <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 font-body text-sm">
-                      {error}
-                    </div>
+                    <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 font-body text-sm">{error}</div>
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
-                    <div>
-                      <label className={labelClass}>Full Name *</label>
-                      <input required name="name" value={form.name} onChange={handleChange} placeholder="Your name" className={inputClass} />
-                    </div>
-                    <div>
-                      <label className={labelClass}>Email *</label>
-                      <input required type="email" name="email" value={form.email} onChange={handleChange} placeholder="you@email.com" className={inputClass} />
-                    </div>
-                    <div>
-                      <label className={labelClass}>Phone</label>
-                      <input name="phone" value={form.phone} onChange={handleChange} placeholder="+233 ..." className={inputClass} />
-                    </div>
-                    <div>
-                      <label className={labelClass}>Subject</label>
-                      <input name="subject" value={form.subject} onChange={handleChange} placeholder="Booking, events, question..." className={inputClass} />
-                    </div>
+                    <Input label="Full Name" name="name" value={form.name} onChange={handleChange} placeholder="Your name" required />
+                    <Input label="Email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="you@email.com" required />
+                    <Input label="Phone" name="phone" value={form.phone} onChange={handleChange} placeholder="+233 ..." />
+                    <Input label="Subject" name="subject" value={form.subject} onChange={handleChange} placeholder="Booking, events, question..." />
                   </div>
+
                   <div className="mb-8">
-                    <label className={labelClass}>Message *</label>
-                    <textarea required name="message" value={form.message} onChange={handleChange} rows={5} placeholder="Tell us how we can help..." className={inputClass + " resize-none"} />
+                    <Textarea label="Message" name="message" value={form.message} onChange={handleChange} rows={5} placeholder="Tell us how we can help..." required />
                   </div>
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full py-4 bg-[#8B6914] hover:bg-[#C9A84C] text-white font-body font-medium text-sm rounded-full transition-all duration-300 shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
-                  >
+
+                  <Button type="submit" disabled={loading} className="w-full py-4 justify-center">
                     {loading ? "Sending..." : "Send Message"}
-                  </button>
+                  </Button>
                 </form>
               )}
             </div>
@@ -185,8 +155,10 @@ export default function ContactPage() {
       {/* Map */}
       <div className="h-80">
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127073.89!2d-0.1!3d5.65!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf9084b2d34a55%3A0xb30a9e2ce0dce888!2sSpintex%20Road%2C%20Accra%2C%20Ghana!5e0!3m2!1sen!2sgh!4v1700000000000!5m2!1sen!2sgh"
-          width="100%" height="100%" style={{ border: 0 }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+          src={contact.mapEmbed}
+          width="100%" height="100%" style={{ border: 0 }}
+          allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+          title="SweetSena Suites Location"
         />
       </div>
     </>

@@ -1,18 +1,9 @@
-interface SectionHeaderProps {
-  badge?: string;
-  headline: string;
-  subheadline?: string;
-  align?: "left" | "center";
-  light?: boolean;
-}
-
-export default function SectionHeader({
-  badge,
-  headline,
-  subheadline,
-  align = "center",
-  light = false,
-}: SectionHeaderProps) {
+/**
+ * SectionHeader — badge + headline + divider + subheadline
+ * align: "left" | "center"
+ * light: true for white text (dark backgrounds)
+ */
+export default function SectionHeader({ badge, headline, subheadline, align = "center", light = false }) {
   const alignClass = align === "center" ? "text-center items-center" : "text-left items-start";
   const textColor = light ? "text-white" : "text-[#1C160E]";
   const subColor = light ? "text-white/60" : "text-[#3A3026]/60";
@@ -28,8 +19,7 @@ export default function SectionHeader({
       <h2 className={`font-display text-4xl md:text-5xl font-light ${textColor} max-w-2xl`}>
         {headline}
       </h2>
-      {align === "center" && <div className="w-12 h-0.5 bg-gradient-to-r from-[#8B6914] to-[#C9A84C] my-5" />}
-      {align === "left" && <div className="w-12 h-0.5 bg-gradient-to-r from-[#8B6914] to-[#C9A84C] my-5" />}
+      <div className="w-12 h-0.5 bg-gradient-to-r from-[#8B6914] to-[#C9A84C] my-5" />
       {subheadline && (
         <p className={`font-body text-base md:text-lg ${subColor} max-w-xl leading-relaxed`}>
           {subheadline}
