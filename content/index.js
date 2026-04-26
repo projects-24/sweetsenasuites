@@ -7,10 +7,10 @@
 // ─── Images ──────────────────────────────────────────────────
 export const images = {
   heroSlides: [
-    { src: "/images/1.webp", alt: "SweetSena Suites — luxurious suite interior" },
-    { src: "/images/2.webp", alt: "SweetSena Suites — elegant bedroom" },
-    { src: "/images/3.webp", alt: "SweetSena Suites — cozy living area" },
-    { src: "/images/4.webp", alt: "SweetSena Suites — private balcony" },
+    { src: "/images/6.webp", alt: "SweetSena Suites — luxurious suite interior" },
+    { src: "/images/15.webp", alt: "SweetSena Suites — elegant bedroom" },
+    { src: "/images/14.webp", alt: "SweetSena Suites — cozy living area" },
+    { src: "/images/8.webp", alt: "SweetSena Suites — private balcony" },
   ],
   standardSuite: "/suite/standard.webp",
   executiveSuite: "/suite/executive.webp",

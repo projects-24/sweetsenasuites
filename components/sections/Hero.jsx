@@ -42,14 +42,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-t from-[#1C160E] via-[#1C160E]/30 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#1C160E]/80 via-[#1C160E]/20 to-transparent" />
 
-      {/* Hotel label at top */}
-      <div className="absolute top-28 left-1/2 -translate-x-1/2 z-20">
-        <div className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#8B6914] shadow-2xl">
-          <span className="text-white text-xs font-body tracking-[0.2em] uppercase font-semibold">
-            🏨 Luxury Short-Stay Hotel · Accra, Ghana
-          </span>
-        </div>
-      </div>
+ 
 
       {/* Main content at bottom */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 pt-32">

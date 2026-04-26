@@ -1,11 +1,80 @@
 "use client";
 import { useState, useEffect } from "react";
-import { Phone, Mail, CheckCircle } from "lucide-react";
+import { Phone, Mail, CheckCircle, Check, BedDouble, Users, ChefHat } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
 import { booking, contact, suites } from "@/content";
 import PageHero from "@/components/ui/PageHero";
 import { Input, Select, Textarea } from "@/components/ui/Inputs";
 import Button from "@/components/ui/Button";
+
+// Visual suite selector card
+function SuiteCard({ suite, selected, onSelect }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(suite.id)}
+      className={`relative w-full text-left rounded-2xl overflow-hidden border-2 transition-all duration-300 group focus:outline-none ${
+        selected
+          ? "border-[#8B6914] shadow-[0_0_0_4px_rgba(139,105,20,0.15)]"
+          : "border-[#E8D9BB] hover:border-[#C9A84C]/60 hover:shadow-md"
+      }`}
+    >
+      {/* Image */}
+      <div className="relative h-44 overflow-hidden bg-[#E8D9BB]">
+        <img
+          src={suite.image}
+          alt={suite.name}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          onError={(e) => { e.target.src = suite.fallbackImage; }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1C160E]/70 to-transparent" />
+
+        {/* Tag */}
+        <span className="absolute top-3 left-3 bg-[#8B6914] text-white text-[11px] font-body px-2.5 py-1 rounded-full font-semibold">
+          {suite.tag}
+        </span>
+
+        {/* Selected checkmark */}
+        {selected && (
+          <div className="absolute top-3 right-3 w-7 h-7 rounded-full bg-[#8B6914] flex items-center justify-center shadow-lg">
+            <Check size={14} className="text-white" strokeWidth={3} />
+          </div>
+        )}
+
+        {/* Price on image */}
+        <div className="absolute bottom-3 left-3">
+          <span className="font-display text-3xl font-light text-white">${suite.price}</span>
+          <span className="text-white/60 text-xs font-body ml-1">/ {suite.priceUnit}</span>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className={`p-4 transition-colors ${selected ? "bg-[#8B6914]/5" : "bg-white"}`}>
+        <h3 className="font-display text-lg font-light text-[#1C160E] mb-2">{suite.name}</h3>
+        <p className="text-[#3A3026]/60 text-xs font-body leading-relaxed mb-3">{suite.shortDesc}</p>
+
+        {/* Quick specs */}
+        <div className="flex items-center gap-4 text-xs text-[#3A3026]/60 font-body">
+          <span className="flex items-center gap-1.5"><BedDouble size={12} className="text-[#8B6914]" /> {suite.bedrooms} Beds</span>
+          <span className="flex items-center gap-1.5"><Users size={12} className="text-[#8B6914]" /> {suite.guests} Guests</span>
+          <span className="flex items-center gap-1.5"><ChefHat size={12} className="text-[#8B6914]" /> {suite.kitchenType}</span>
+        </div>
+
+        {/* Top features */}
+        <div className="flex flex-wrap gap-1.5 mt-3">
+          {suite.features.slice(0, 4).map((f) => (
+            <span key={f} className="text-[10px] font-body bg-[#F5EFE0] text-[#3A3026]/60 px-2 py-0.5 rounded-full">{f}</span>
+          ))}
+        </div>
+      </div>
+
+      {/* Selected bar at bottom */}
+      {selected && (
+        <div className="h-1 bg-[#8B6914] w-full" />
+      )}
+    </button>
+  );
+}
 
 export default function BookingPage() {
   const ejsConfig = siteConfig.emailjs;
@@ -27,9 +96,11 @@ export default function BookingPage() {
   }, [ejsConfig.publicKey]);
 
   const handleChange = (e) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  const handleSuiteSelect = (suiteId) => setForm((prev) => ({ ...prev, suite: suiteId }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!form.suite) { setError("Please select a suite to continue."); return; }
     setLoading(true);
     setError("");
     try {
@@ -54,10 +125,7 @@ export default function BookingPage() {
     }
   };
 
-  const guestOptions = ["1", "2", "3", "4"].map((n) => ({
-    value: n,
-    label: `${n} guest${parseInt(n) > 1 ? "s" : ""}`,
-  }));
+  const guestOptions = ["1", "2", "3", "4"].map((n) => ({ value: n, label: `${n} guest${parseInt(n) > 1 ? "s" : ""}` }));
 
   return (
     <>
@@ -115,50 +183,87 @@ export default function BookingPage() {
                   <p className="text-[#8B6914] font-body text-sm">Questions? Call us: {contact.phone1}</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-8 md:p-10 shadow-sm">
-                  <h2 className="font-display text-3xl font-light text-[#1C160E] mb-8">Your Details</h2>
+                <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-8 md:p-10 shadow-sm space-y-8">
 
-                  {error && (
-                    <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 font-body text-sm">{error}</div>
-                  )}
+                  {/* Step 1 — Suite selector */}
+                  <div>
+                    <h2 className="font-display text-2xl font-light text-[#1C160E] mb-1">
+                      Step 1 — Choose Your Suite
+                    </h2>
+                    <p className="text-[#3A3026]/50 text-sm font-body mb-5">Tap the suite you'd like to book</p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
-                    <Input label="Full Name" name="name" value={form.name} onChange={handleChange} placeholder="e.g. Abena Mensah" required />
-                    <Input label="Email Address" name="email" type="email" value={form.email} onChange={handleChange} placeholder="you@email.com" required />
-                    <Input label="Phone Number" name="phone" value={form.phone} onChange={handleChange} placeholder="+233 ..." required />
-                    <Select label="Inquiry Type" name="inquiryType" value={form.inquiryType} onChange={handleChange} options={booking.inquiryTypes} />
+                    {error && error.includes("suite") && (
+                      <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 font-body text-sm">{error}</div>
+                    )}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {suites.map((suite) => (
+                        <SuiteCard
+                          key={suite.id}
+                          suite={suite}
+                          selected={form.suite === suite.id}
+                          onSelect={handleSuiteSelect}
+                        />
+                      ))}
+                    </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
-                    <Select
-                      label="Suite"
-                      name="suite"
-                      value={form.suite}
-                      onChange={handleChange}
-                      required
-                      options={[{ value: "", label: "Select a suite..." }, ...booking.suiteOptions]}
-                    />
-                    <Select label="Number of Guests" name="guests" value={form.guests} onChange={handleChange} options={guestOptions} />
-                    <Input label="Check-in Date" name="checkIn" type="date" value={form.checkIn} onChange={handleChange} required min={new Date().toISOString().split("T")[0]} />
-                    <Input label="Check-out Date" name="checkOut" type="date" value={form.checkOut} onChange={handleChange} required min={form.checkIn || new Date().toISOString().split("T")[0]} />
+                  {/* Divider */}
+                  <div className="border-t border-[#E8D9BB]" />
+
+                  {/* Step 2 — Personal details */}
+                  <div>
+                    <h2 className="font-display text-2xl font-light text-[#1C160E] mb-1">Step 2 — Your Details</h2>
+                    <p className="text-[#3A3026]/50 text-sm font-body mb-5">Tell us a little about yourself</p>
+
+                    {error && !error.includes("suite") && (
+                      <div className="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 font-body text-sm">{error}</div>
+                    )}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <Input label="Full Name" name="name" value={form.name} onChange={handleChange} placeholder="e.g. Abena Mensah" required />
+                      <Input label="Email Address" name="email" type="email" value={form.email} onChange={handleChange} placeholder="you@email.com" required />
+                      <Input label="Phone Number" name="phone" value={form.phone} onChange={handleChange} placeholder="+233 ..." required />
+                      <Select label="Inquiry Type" name="inquiryType" value={form.inquiryType} onChange={handleChange} options={booking.inquiryTypes} />
+                    </div>
                   </div>
 
-                  <div className="mb-8">
+                  {/* Divider */}
+                  <div className="border-t border-[#E8D9BB]" />
+
+                  {/* Step 3 — Dates */}
+                  <div>
+                    <h2 className="font-display text-2xl font-light text-[#1C160E] mb-1">Step 3 — Dates & Guests</h2>
+                    <p className="text-[#3A3026]/50 text-sm font-body mb-5">When would you like to stay?</p>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                      <Input label="Check-in Date" name="checkIn" type="date" value={form.checkIn} onChange={handleChange} required min={new Date().toISOString().split("T")[0]} />
+                      <Input label="Check-out Date" name="checkOut" type="date" value={form.checkOut} onChange={handleChange} required min={form.checkIn || new Date().toISOString().split("T")[0]} />
+                      <Select label="Number of Guests" name="guests" value={form.guests} onChange={handleChange} options={guestOptions} />
+                    </div>
+                  </div>
+
+                  {/* Divider */}
+                  <div className="border-t border-[#E8D9BB]" />
+
+                  {/* Step 4 — Message */}
+                  <div>
+                    <h2 className="font-display text-2xl font-light text-[#1C160E] mb-1">Step 4 — Any Requests?</h2>
+                    <p className="text-[#3A3026]/50 text-sm font-body mb-5">Optional — special requests, event details, dietary needs</p>
                     <Textarea
-                      label="Special Requests or Message"
                       name="message"
                       value={form.message}
                       onChange={handleChange}
-                      rows={4}
-                      placeholder="Any dietary requirements, event details, or special requests..."
+                      rows={3}
+                      placeholder="e.g. Early check-in, extra towels, celebrating an anniversary..."
                     />
                   </div>
 
-                  <Button type="submit" disabled={loading} className="w-full py-4 justify-center">
+                  <Button type="submit" disabled={loading} className="w-full py-4 justify-center text-base">
                     {loading ? "Sending Request..." : "Submit Booking Request"}
                   </Button>
 
-                  <p className="text-center text-[#3A3026]/40 text-xs font-body mt-4">
+                  <p className="text-center text-[#3A3026]/40 text-xs font-body">
                     We&apos;ll confirm within a few hours. A 50% deposit secures your reservation.
                   </p>
                 </form>
