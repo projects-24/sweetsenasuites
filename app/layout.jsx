@@ -2,6 +2,7 @@ import "@/assets/styles/globals.css";
 import { siteConfig } from "@/config/site.config";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
 
 export const metadata = {
   title: {
@@ -25,6 +26,8 @@ export default function RootLayout({ children }) {
         <Navbar />
         <main>{children}</main>
         <Footer />
+        {/* Floating WhatsApp — visible on every page */}
+        <WhatsAppButton />
       </body>
     </html>
   );

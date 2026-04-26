@@ -4,31 +4,35 @@ import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function Testimonials() {
   return (
-    <section className="py-24 md:py-32 bg-[#F5EFE0]">
+    <section className="py-24 md:py-32 bg-[#FDFAF5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           badge="Guest Reviews"
           headline="What Our Guests Say"
-          subheadline="Real stories from people who've experienced SweetSena firsthand."
+          subheadline="Real experiences from people who've stayed with us. We let their words speak for us."
           align="center"
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {testimonials.map((t, i) => (
-            <div
-              key={i}
-              className={`bg-white rounded-3xl p-7 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col ${i % 2 === 1 ? "lg:mt-6" : ""}`}
-            >
-              <div className="flex gap-1 mb-4">
+            <div key={i}
+              className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300 border border-[#E8D9BB]/60 flex flex-col">
+              {/* Stars */}
+              <div className="flex gap-0.5 mb-4">
                 {Array.from({ length: t.rating }).map((_, s) => (
-                  <Star key={s} size={13} className="fill-[#C9A84C] text-[#C9A84C]" />
+                  <Star key={s} size={14} className="text-[#C9A84C] fill-[#C9A84C]" />
                 ))}
               </div>
-              <div className="font-display text-5xl text-[#E8D9BB] leading-none mb-2 select-none">&ldquo;</div>
-              <p className="text-[#3A3026]/70 text-sm font-body leading-relaxed flex-1 mb-5">{t.text}</p>
-              <div className="flex items-center gap-3 border-t border-[#E8D9BB] pt-4">
-                <div className="w-9 h-9 rounded-full bg-[#8B6914]/10 flex items-center justify-center">
-                  <span className="font-display text-[#8B6914] font-medium">{t.name.charAt(0)}</span>
+
+              {/* Text */}
+              <p className="text-[#3A3026]/70 text-sm font-body leading-relaxed flex-1 mb-5">
+                &ldquo;{t.text}&rdquo;
+              </p>
+
+              {/* Author */}
+              <div className="flex items-center gap-3 pt-4 border-t border-[#E8D9BB]">
+                <div className="w-9 h-9 rounded-full bg-[#8B6914]/15 flex items-center justify-center text-[#8B6914] font-display font-light text-base">
+                  {t.name.charAt(0)}
                 </div>
                 <div>
                   <p className="text-[#1C160E] text-sm font-body font-medium">{t.name}</p>

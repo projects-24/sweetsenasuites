@@ -1,3 +1,5 @@
+'use client';
+
 /**
  * Logo — renders /logo.png with a text fallback if image fails
  * invert: true for dark backgrounds (makes white logo)
