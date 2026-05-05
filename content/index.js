@@ -81,9 +81,9 @@ export const hero = {
   slideInterval: 5000,
 };
 
-// ─── YouTube ─────────────────────────────────────────────────
-export const youtube = {
-  videoId: "",
+// ─── Video Tour ──────────────────────────────────────────────
+export const video = {
+  src: "/main.mp4",
   headline: "Experience SweetSena Suites",
   subheadline: "Take a virtual tour of our beautifully designed suites in the heart of Accra.",
 };

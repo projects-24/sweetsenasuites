@@ -6,7 +6,7 @@ import Amenities from "@/components/sections/Amenities";
 import Testimonials from "@/components/sections/Testimonials";
 import Location from "@/components/sections/Location";
 import CTABanner from "@/components/sections/CTABanner";
-import YoutubeSection from "@/components/sections/YoutubeSection";
+import VideoSection from "@/components/sections/VideoSection";
 import QuickContact from "@/components/sections/QuickContact";
 
 export const metadata = {
@@ -17,13 +17,13 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <VideoSection />
       {/* Visual photo strip right after hero — instantly shows it's a hotel */}
       <PhotoStrip />
       {/* Quick contact/book bar */}
       <QuickContact />
       <SuitesPreview />
       <Amenities />
-      <YoutubeSection />
       <Testimonials />
       <Location />
       <CTABanner />

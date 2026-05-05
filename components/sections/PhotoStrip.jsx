@@ -10,7 +10,7 @@ const fallbacks = [
   "https://images.unsplash.com/photo-1505693314120-0d443867891c?w=800&auto=format&fit=crop&q=70",
 ];
 
-const labels = ["Bedroom", "Living Area", "Bathroom", "Kitchen", "Balcony"];
+
 
 export default function PhotoStrip() {
   const photos = images.gallery.slice(0, 5);
@@ -36,16 +36,14 @@ export default function PhotoStrip() {
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               onError={(e) => { e.target.src = fallbacks[0]; }} />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1C160E]/50 to-transparent" />
-            <span className="absolute bottom-4 left-4 bg-[#8B6914] text-white text-xs font-body px-3 py-1.5 rounded-full font-semibold">{labels[0]}</span>
           </div>
 
           {[1, 2, 3].map((idx) => (
             <div key={idx} className="relative overflow-hidden rounded-2xl group" data-aos="fade-left" data-aos-delay={`${idx * 100}`}>
-              <img src={photos[idx]?.src || fallbacks[idx]} alt={photos[idx]?.alt || labels[idx]}
+              <img src={photos[idx]?.src || fallbacks[idx]} alt={photos[idx]?.alt || "SweetSena Suites interior"}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 onError={(e) => { e.target.src = fallbacks[idx]; }} />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1C160E]/40 to-transparent" />
-              <span className="absolute bottom-3 left-3 bg-[#8B6914] text-white text-xs font-body px-2.5 py-1 rounded-full font-semibold">{labels[idx]}</span>
             </div>
           ))}
 
