@@ -9,6 +9,8 @@ import Button from "@/components/ui/Button";
 
 // Visual suite selector card
 function SuiteCard({ suite, selected, onSelect }) {
+  const priceLabel = `${suite.currency} ${suite.price}`;
+
   return (
     <button
       type="button"
@@ -30,9 +32,11 @@ function SuiteCard({ suite, selected, onSelect }) {
         <div className="absolute inset-0 bg-gradient-to-t from-[#1C160E]/70 to-transparent" />
 
         {/* Tag */}
-        <span className="absolute top-3 left-3 bg-[#8B6914] text-white text-[11px] font-body px-2.5 py-1 rounded-full font-semibold">
-          {suite.tag}
-        </span>
+        {suite.tag && (
+          <span className="absolute top-3 left-3 bg-[#8B6914] text-white text-[11px] font-body px-2.5 py-1 rounded-full font-semibold">
+            {suite.tag}
+          </span>
+        )}
 
         {/* Selected checkmark */}
         {selected && (
@@ -43,7 +47,7 @@ function SuiteCard({ suite, selected, onSelect }) {
 
         {/* Price on image */}
         <div className="absolute bottom-3 left-3">
-          <span className="font-display text-3xl font-light text-white">${suite.price}</span>
+          <span className="font-display text-3xl font-light text-white">{priceLabel}</span>
           <span className="text-white/60 text-xs font-body ml-1">/ {suite.priceUnit}</span>
         </div>
       </div>
@@ -54,7 +58,7 @@ function SuiteCard({ suite, selected, onSelect }) {
         <p className="text-[#3A3026]/60 text-xs font-body leading-relaxed mb-3">{suite.shortDesc}</p>
 
         {/* Quick specs */}
-        <div className="flex items-center gap-4 text-xs text-[#3A3026]/60 font-body">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#3A3026]/60 font-body">
           <span className="flex items-center gap-1.5"><BedDouble size={12} className="text-[#8B6914]" /> {suite.bedrooms} Beds</span>
           <span className="flex items-center gap-1.5"><Users size={12} className="text-[#8B6914]" /> {suite.guests} Guests</span>
           <span className="flex items-center gap-1.5"><ChefHat size={12} className="text-[#8B6914]" /> {suite.kitchenType}</span>
@@ -161,7 +165,7 @@ export default function BookingPage() {
                   <div key={s.id} className="flex items-center justify-between py-3 border-b border-[#E8D9BB] last:border-0">
                     <span className="text-[#3A3026]/70 font-body text-sm">{s.name}</span>
                     <span className="text-[#8B6914] font-display text-xl font-light">
-                      ${s.price}<span className="text-[#3A3026]/40 text-xs font-body">/night</span>
+                      {s.currency} {s.price}<span className="text-[#3A3026]/40 text-xs font-body">/night</span>
                     </span>
                   </div>
                 ))}

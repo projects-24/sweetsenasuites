@@ -29,13 +29,15 @@ export default function SuitesPreview() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   onError={(e) => { e.target.src = suite.fallbackImage; }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1C160E]/80 via-[#1C160E]/20 to-transparent" />
-                <div className="absolute top-5 right-5 px-4 py-1.5 bg-[#8B6914] text-white text-xs font-body font-semibold rounded-full tracking-wide shadow-lg">
-                  {suite.tag}
-                </div>
+                {suite.tag && (
+                  <div className="absolute top-5 right-5 px-4 py-1.5 bg-[#8B6914] text-white text-xs font-body font-semibold rounded-full tracking-wide shadow-lg">
+                    {suite.tag}
+                  </div>
+                )}
                 <div className="absolute bottom-5 left-5 right-5">
                   <h3 className="font-display text-3xl font-light text-white mb-1">{suite.name}</h3>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-[#C9A84C] font-display text-4xl font-light">${suite.price}</span>
+                    <span className="text-[#C9A84C] font-display text-4xl font-light">{suite.currency} {suite.price}</span>
                     <span className="text-white/60 text-sm font-body">/ {suite.priceUnit}</span>
                     <span className="ml-2 text-white/50 text-sm font-body">· {suite.shortDesc}</span>
                   </div>
@@ -43,7 +45,7 @@ export default function SuitesPreview() {
               </div>
               {/* Content */}
               <div className="p-8 bg-white">
-                <div className="flex items-center gap-5 mb-5 pb-5 border-b border-[#E8D9BB]">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-5 pb-5 border-b border-[#E8D9BB]">
                   <div className="flex items-center gap-2 text-sm text-[#3A3026]/70 font-body">
                     <BedDouble size={15} className="text-[#8B6914]" /> {suite.bedrooms} Bedroom{suite.bedrooms > 1 ? "s" : ""}
                   </div>

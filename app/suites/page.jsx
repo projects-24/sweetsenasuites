@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, BedDouble, Users, ChefHat, Sofa, ArrowRight, Star } from "lucide-react";
+import { Check, BedDouble, Users, ChefHat, Sofa, Bath } from "lucide-react";
 import { suites } from "@/content";
 import PageHero from "@/components/ui/PageHero";
 import SuiteImage from "@/components/ui/SuiteImage";
@@ -19,13 +19,15 @@ function SuiteSpec({ icon: Icon, label, value }) {
   );
 }
 
+const DETAIL_ICON_MAP = { BedDouble, Users, ChefHat, Sofa, Bath };
+
 // Visual comparison table
 const COMPARE_ROWS = [
-  { label: "Bedrooms",    key: "bedrooms",    format: (v) => `${v} Bedroom${v > 1 ? "s" : ""}` },
-  { label: "Max Guests",  key: "guests",      format: (v) => `${v} Guests` },
-  { label: "Kitchen",     key: "kitchenType", format: (v) => v },
-  { label: "Living Area", key: "livingType",  format: (v) => v },
-  { label: "Price / Night", key: "price",     format: (v) => `$${v}` },
+  { label: "Bedrooms",    render: (s) => `${s.bedrooms} Bedroom${s.bedrooms > 1 ? "s" : ""}` },
+  { label: "Max Guests",  render: (s) => `${s.guests} Guests` },
+  { label: "Kitchen",     render: (s) => s.kitchenType },
+  { label: "Living Area", render: (s) => s.livingType },
+  { label: "Price / Night", render: (s) => `${s.currency} ${s.price}` },
 ];
 
 export default function SuitesPage() {
@@ -49,25 +51,34 @@ export default function SuitesPage() {
                 className={`relative rounded-3xl overflow-hidden shadow-2xl h-[420px] md:h-[520px] ${idx % 2 === 1 ? "lg:order-2" : ""}`}>
                 <SuiteImage src={suite.image} alt={suite.name} fallbackSrc={suite.fallbackImage} />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1C160E]/50 to-transparent" />
-                <div className="absolute top-5 left-5 px-4 py-1.5 bg-[#8B6914] text-white text-xs font-body rounded-full">{suite.tag}</div>
+                {suite.tag && (
+                  <div className="absolute top-5 left-5 px-4 py-1.5 bg-[#8B6914] text-white text-xs font-body rounded-full">{suite.tag}</div>
+                )}
                 <div className="absolute bottom-5 left-5">
-                  <span className="font-display text-5xl font-light text-white">${suite.price}</span>
+                  <span className="font-display text-5xl font-light text-white">{suite.currency} {suite.price}</span>
                   <span className="text-white/60 text-sm font-body ml-1">/ {suite.priceUnit}</span>
                 </div>
               </div>
 
               {/* Content */}
               <div className={idx % 2 === 1 ? "lg:order-1" : ""} data-aos={idx % 2 === 0 ? "fade-left" : "fade-right"} data-aos-delay="100">
-                <span className="text-[#8B6914] text-xs uppercase tracking-[0.2em] font-body">{suite.tag}</span>
+                {suite.tag && (
+                  <span className="text-[#8B6914] text-xs uppercase tracking-[0.2em] font-body">{suite.tag}</span>
+                )}
                 <h2 className="font-display text-4xl font-light text-[#1C160E] mt-2 mb-4">{suite.name}</h2>
                 <div className="w-10 h-0.5 bg-gradient-to-r from-[#8B6914] to-[#C9A84C] mb-6" />
                 <p className="text-[#3A3026]/65 font-body leading-relaxed mb-8">{suite.description}</p>
 
-                <div className="grid grid-cols-2 gap-4 mb-8">
-                  <SuiteSpec icon={BedDouble} label="Bedrooms"   value={`${suite.bedrooms} Bedroom${suite.bedrooms > 1 ? "s" : ""}`} />
-                  <SuiteSpec icon={Users}    label="Guests"      value={`Up to ${suite.guests} guests`} />
-                  <SuiteSpec icon={ChefHat}  label="Kitchen"     value={suite.kitchenType} />
-                  <SuiteSpec icon={Sofa}     label="Living Area" value={suite.livingType} />
+                <div className="mb-8">
+                  <p className="text-[#1C160E] text-xs uppercase tracking-[0.15em] font-body mb-3">Suite Details</p>
+                  <div className={`grid grid-cols-1 ${suite.details?.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"} gap-4`}>
+                    {suite.details.map((detail) => {
+                      const Icon = DETAIL_ICON_MAP[detail.icon] || Check;
+                      return (
+                        <SuiteSpec key={detail.value} icon={Icon} label={detail.label} value={detail.value} />
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <div className="mb-8">
@@ -107,7 +118,7 @@ export default function SuitesPage() {
               {suites.map((s) => (
                 <div key={s.id} className="text-center">
                   <p className="font-display text-lg font-light text-white">{s.name}</p>
-                  <p className="text-[#C9A84C] text-xs font-body">{s.tag}</p>
+                  {s.tag && <p className="text-[#C9A84C] text-xs font-body">{s.tag}</p>}
                 </div>
               ))}
             </div>
@@ -118,7 +129,7 @@ export default function SuitesPage() {
                 <p className="text-[#3A3026]/60 text-sm font-body font-medium">{row.label}</p>
                 {suites.map((s) => (
                   <p key={s.id} className="text-center text-[#1C160E] text-sm font-body font-semibold">
-                    {row.format(s[row.key])}
+                    {row.render(s)}
                   </p>
                 ))}
               </div>
