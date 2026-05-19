@@ -12,7 +12,7 @@ export default function FAQsPage() {
   return (
     <>
       <PageHero
-        badge="Help Centre"
+        badge="Help Centre."
         headline="Frequently Asked Questions"
         subheadline="Everything you need to know before your stay."
       />
