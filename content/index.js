@@ -94,15 +94,15 @@ export const suites = [
     id: "standard",
     name: "Standard Suite",
     slug: "standard-suite",
-    price: 680,
+    price: 590,
     priceUnit: "night",
     currency: "GHC",
     shortDesc: "Comfortable and affordable rooms",
     description:
       "Our Standard Suite offers a comfortable and affordable rooms. It features spacious ensuite bedrooms with air conditioning, plus access to a shared fully-equipped kitchen and cozy living area ideal for both relaxation and productivity.",
-    bedrooms: 2,
+    bedrooms: 1,
     bathrooms: 2,
-    guests: 4,
+    guests: 2,
     kitchenType: "Shared Kitchen",
     livingType: "Shared Living Area",
     details: [
@@ -130,7 +130,7 @@ export const suites = [
     id: "executive",
     name: "Executive Suite",
     slug: "executive-suite",
-    price: 820,
+    price: 720,
     priceUnit: "night",
     currency: "GHC",
     shortDesc: "Stylish, private and fully self-contained",
@@ -311,8 +311,8 @@ export const booking = {
     "Book directly with us for the best rates and a personal touch. We'll confirm your reservation within a few hours.",
   note: "You won't be charged until we confirm your booking. A 50% deposit is required to secure your reservation.",
   suiteOptions: [
-    { value: "standard",  label: "Standard Suite — GHC 680/night" },
-    { value: "executive", label: "Executive Suite — GHC 820/night" },
+    { value: "standard",  label: "Standard Suite — GHC 590/night" },
+    { value: "executive", label: "Executive Suite — GHC 720/night" },
   ],
   inquiryTypes: [
     { value: "accommodation", label: "Accommodation / Suite Stay" },
