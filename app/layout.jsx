@@ -18,6 +18,11 @@ export const metadata = {
     title: siteConfig.brand.name,
     description: siteConfig.brand.description,
   },
+  icons: {
+    icon: '/logosweet.png',
+    shortcut: '/logosweet.png',
+    apple: '/logosweet.png',
+  },
 };
 
 export default function RootLayout({ children }) {
